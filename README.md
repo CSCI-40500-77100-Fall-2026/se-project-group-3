@@ -57,6 +57,8 @@ docker build -t bmozz/cadenza .
 
 ## Testing
 
+See [docs/testing.md](docs/testing.md).
+
 The client uses **Vitest** to run automated tests.
 
 ### How to Run Tests
