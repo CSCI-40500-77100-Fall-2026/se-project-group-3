@@ -50,6 +50,7 @@ Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90)
 ## Continuous Integration
 
 All tests pass: https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/actions/runs/48471963699
+
 Test fails on break-weights branch: https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/actions/runs/48474505852
 
 ## How to Run the Tests
