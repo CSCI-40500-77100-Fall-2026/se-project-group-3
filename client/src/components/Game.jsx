@@ -112,14 +112,14 @@ function noteNameFromHz(hz) {
   return `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
 }
 
-function accuracyFor(counts) {
+export function accuracyFor(counts) {
   const attempted = counts.perfect + counts.great + counts.good + counts.missed;
   const weightedHits =
     counts.perfect * TIER_WEIGHT.perfect + counts.great * TIER_WEIGHT.great + counts.good * TIER_WEIGHT.good;
   return attempted > 0 ? (weightedHits / attempted) * 100 : 100;
 }
 
-function gradeFor(accuracy) {
+export function gradeFor(accuracy) {
   if (accuracy >= 100) return "SS";
   if (accuracy >= 95) return "S";
   if (accuracy >= 90) return "A";
