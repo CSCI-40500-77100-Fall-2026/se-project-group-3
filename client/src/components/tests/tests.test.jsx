@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import StarRating from "./components/StarRating.jsx";
+import StarRating from "../StarRating.jsx";
 
 describe("StarRating component tests", () => {
   it("StarRating renders ten stars", () => {

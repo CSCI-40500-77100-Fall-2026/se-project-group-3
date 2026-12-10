@@ -5,24 +5,48 @@ Products ch. 9, and the continuous integration that runs it.
 
 ## Units Tested
 
-<Each code unit you tested: a function, class method, or small module with a
-clearly defined responsibility. Say what it is responsible for and give a
-permalink to its code. These must be units other than the input validation
-rules you tested for Defensive Programming.>
+**`accuracyFor(counts)` 
+Converts a tally of judged notes (`{ perfect, great, good, missed }`) into an accuracy percentage from 0 to 100. Each tier is weighted (perfect 1, great 0.7, good 0.4, missed 0), summed, and divided by the number of notes judged. The current behavior returns 100 when nothing has been judged yet.
+
+**`gradeFor(accuracy)`
+Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90), B (≥80), C (≥70), D (below 70).
 
 ## Test Design
 
-<For each unit, its equivalence partitions (Figure 9.3), e.g., "names of
-valid length", "names that are too long", "names with disallowed
-characters", and which of your tests covers each. Say which tests check edge
-cases, force errors, or use null, zero, or empty inputs (the testing
-guidelines in ch. 9).>
+### `accuracyFor`
+
+| Partition | Representative | Expected | Test |
+|---|---|---|---|
+| Nothing attempted | `{0,0,0,0}` | 100 | "returns 100% when no notes are attempted" |
+| Only perfect | `{perfect:10}` | 100 | "returns 100% for all perfect hits" |
+| Only great | `{great:1}` | 70 | "one great returns 70" |
+| Only good | `{good:1}` | 40 | "one good returns 40" |
+| Only missed | `{missed:10}` | 0 | "only missed notes" |
+| Mixed hits, no misses | `{5,3,2,0}` | none | 79 | "returns correct percentage for mixed hits" |
+| Mixed hits, with misses | `{4,3,2,1}` | none | 69 | "returns correct percentage with missed notes" |
+| Near-perfect (one miss among many hits) | `{perfect:99, missed:1}` | none | 99 | "one miss among 99 perfects is 99, not 100" |
+| Invalid: not an object | `null` | none | throws `TypeError` | "null counts throws TypeError" |
+| Invalid: missing fields | `{perfect:1}` | none | returns 100 (documents current behavior) | "missing keys silently return 100" |
+
+
+### `gradeFor`
+
+| Partition | Representative | Edge values | Expected | Test |
+|---|---|---|---|---|
+| 100 | 100 | 100 | SS | "100 returns SS" |
+| [95, 100) | 97 | 95, 99.99 | S | "97 returns S"; "95 returns S"; "99.99 returns S" |
+| [90, 95) | 92 | 90, 94.99 | A | "92 returns A"; "90 returns A"; "94.99 returns A" |
+| [80, 90) | 82 | 80, 89.99 | B | "82 returns B"; "80 returns B"; "89.99 returns B" |
+| [70, 80) | 72 | 70, 79.99 | C | "72 returns C"; "70 returns C"; "79.99 returns C" |
+| [0, 70) | 62 | 0, 69.99 | D | "62 returns D"; "0 returns D"; "69.99 returns D" |
+| Invalid: out of range | -1, 101 | none | D, SS (documents current behavior) | "-1 returns D"; "101 returns SS" |
+| Invalid: not a number | `NaN`, `undefined` | none | D (documents current behavior) | "NaN returns D"; "undefined returns D" |
 
 ## Tests
 
-<Permalinks to your test code: one per test class or file, or one to the
-folder if you have many. Add a permalink to your test runner if your testing
-framework needs one.>
+- [`accuracyFor` tests](<permalink to test file>)
+- [`gradeFor` tests](<permalink to test file>)
+- Test runner config: [`vite.config.js`](<permalink>)
 
 ## Continuous Integration
 
@@ -31,9 +55,19 @@ failed because of a test you made fail on purpose on another branch.>
 
 ## How to Run the Tests
 
-<The commands a reader runs to install what the tests need and run the whole
-suite locally.>
+Requires Node.js 22 (the version used in CI) and npm.
+
+From the repository root:
 
 ```
-<commands>
+# Client tests (Vitest)
+cd client
+npm ci
+npm test
+
+# Server tests (Node test runner)
+cd ../server
+npm ci
+node --test "tests/**/*.test.js"
 ```
+
