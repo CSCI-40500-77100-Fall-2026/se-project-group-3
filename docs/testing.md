@@ -39,8 +39,7 @@ Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90)
 | [80, 90) | 82 | 80, 89.99 | B | "82 returns B"; "80 returns B"; "89.99 returns B" |
 | [70, 80) | 72 | 70, 79.99 | C | "72 returns C"; "70 returns C"; "79.99 returns C" |
 | [0, 70) | 62 | 0, 69.99 | D | "62 returns D"; "0 returns D"; "69.99 returns D" |
-| Invalid: out of range | -1, 101 | none | D, SS (documents current behavior) | "-1 returns D"; "101 returns SS" |
-| Invalid: not a number | `NaN`, `undefined` | none | D (documents current behavior) | "NaN returns D"; "undefined returns D" |
+| Invalid: not a number |`undefined` | none | D (documents current behavior) | "undefined returns D" |
 
 ## Tests
 
