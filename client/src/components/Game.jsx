@@ -40,7 +40,8 @@ const DEFAULT_PLAYFIELD_SIZE = { width: 1040, height: 400 }; // until the live m
 
 const SPEED_OPTIONS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
-const TIER_WEIGHT = { perfect: 1, great: 0.7, good: 0.4, missed: 0 };
+// changing weights (great 0.7->0.4, good 0.4->0.7) to make CI test fail
+const TIER_WEIGHT = { perfect: 1, great: 0.4, good: 0.7, missed: 0 };
 const TIER_LABEL = { perfect: "PERFECT", great: "GREAT", good: "GOOD", missed: "MISS" };
 const EMPTY_COUNTS = { perfect: 0, great: 0, good: 0, missed: 0 };
 
