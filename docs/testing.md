@@ -5,10 +5,10 @@ Products ch. 9, and the continuous integration that runs it.
 
 ## Units Tested
 
-**`accuracyFor(counts)` 
+**`accuracyFor(counts)` (https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/75b509af039d2dc39d8a3315d20b209f925c4eff/client/src/components/Game.jsx)
 Converts a tally of judged notes (`{ perfect, great, good, missed }`) into an accuracy percentage from 0 to 100. Each tier is weighted (perfect 1, great 0.7, good 0.4, missed 0), summed, and divided by the number of notes judged. The current behavior returns 100 when nothing has been judged yet.
 
-**`gradeFor(accuracy)`
+**`gradeFor(accuracy)`(https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/75b509af039d2dc39d8a3315d20b209f925c4eff/client/src/components/Game.jsx)
 Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90), B (≥80), C (≥70), D (below 70).
 
 ## Test Design
@@ -44,14 +44,15 @@ Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90)
 
 ## Tests
 
-- [`accuracyFor` tests](<permalink to test file>)
-- [`gradeFor` tests](<permalink to test file>)
-- Test runner config: [`vite.config.js`](<permalink>)
-
+- [`accuracyFor` tests](https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/75b509af039d2dc39d8a3315d20b209f925c4eff/client/src/components/tests/accuracyFor.test.jsx)
+- [`gradeFor` tests](https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/75b509af039d2dc39d8a3315d20b209f925c4eff/client/src/components/tests/gradeFor.test.jsx)
+- Test runner config: [`vite.config.js`](https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/75b509af039d2dc39d8a3315d20b209f925c4eff/client/vite.config.js)
 ## Continuous Integration
 
 <The URL of a CI run where every test passes, and the URL of a CI run that
 failed because of a test you made fail on purpose on another branch.>
+All tests pass: https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/actions/runs/48471963699
+Test fails on break-weights branch: https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/actions/runs/48474505852
 
 ## How to Run the Tests
 
