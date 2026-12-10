@@ -15,15 +15,15 @@ Maps an accuracy percentage to a letter grade: SS (≥100), S (≥95), A (≥90)
 
 ### `accuracyFor`
 
-| Partition | Representative | Expected | Test |
-|---|---|---|---|
-| Nothing attempted | `{0,0,0,0}` | 100 | "returns 100% when no notes are attempted" |
-| Only perfect | `{perfect:10}` | 100 | "returns 100% for all perfect hits" |
-| Only great | `{great:1}` | 70 | "one great returns 70" |
-| Only good | `{good:1}` | 40 | "one good returns 40" |
-| Only missed | `{missed:10}` | 0 | "only missed notes" |
-| Mixed hits, no misses | `{5,3,2,0}` | none | 79 | "returns correct percentage for mixed hits" |
-| Mixed hits, with misses | `{4,3,2,1}` | none | 69 | "returns correct percentage with missed notes" |
+### `accuracyFor`
+
+| Partition | Representative | Edge values | Expected | Test |
+|---|---|---|---|---|
+| Nothing attempted | `{0,0,0,0}` | the boundary with `{missed:1}` | 100 | "returns 100% when no notes are attempted"; "0 attempted returns 100" |
+| Only perfect | `{perfect:1}` | none | 100 | "returns 100% for all perfect hits" |
+| Only missed | `{missed:10}` | `{missed:1}` (smallest attempted case, next to nothing-attempted) | 0 | "returns correct percentage with only missed notes"; "1 attempted, missed returns 0" |
+| Mixed hits, no misses | `{perfect:5, great:3, good:2}` | none | 79 | "returns correct percentage for mixed hits" |
+| Mixed hits, with misses | `{perfect:4, great:3, good:2, missed:1}` | none | 69 | "returns correct percentage with missed notes" |
 | Near-perfect (one miss among many hits) | `{perfect:99, missed:1}` | none | 99 | "one miss among 99 perfects is 99, not 100" |
 | Invalid: not an object | `null` | none | throws `TypeError` | "null counts throws TypeError" |
 | Invalid: missing fields | `{perfect:1}` | none | returns 100 (documents current behavior) | "missing keys silently return 100" |
