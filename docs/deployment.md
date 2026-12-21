@@ -5,20 +5,26 @@ commit to the default branch is built and deployed automatically.
 
 ## Deployments
 
-<The URL of your repository's deployments page (`https://github.com/<org>/<repo>/deployments`).
-It must list a deployment that a commit to your default branch triggered.>
+https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/deployments
+
+Every push to `main` runs the [CD workflow](../.github/workflows/cd.yml), which
+creates a deployment to the `production` environment listed on that page.
 
 ## Deployment Workflow
 
-<A permalink to the workflow file in your repository that deploys your product,
-highlighting the lines that show that:
+https://github.com/CSCI-40500-77100-Fall-2026/se-project-group-3/blob/84f11e84e872af064a27dbd5e0a0a88a10d0ac9d/.github/workflows/cd.yml#L3-L23
 
-- the deployment is triggered by commits to your default branch, and
-- the deployment starts only if CI passes.>
+- **Triggered by commits to the default branch:** lines 3–6 (`on: push:
+  branches: [main]`) start the workflow on every push to `main`.
+- **Deploys only if CI passes:** line 19 runs our CI workflow
+  (`uses: ./.github/workflows/ci.yml`) as the `ci` job, and line 23
+  (`needs: ci`) makes the `deploy` job wait for it. If any test fails, the
+  `ci` job fails and the deploy job never runs.
+
+The deploy job then builds the React client with the Vercel CLI and deploys it
+to Vercel production (`vercel pull` → `vercel build --prod` →
+`vercel deploy --prebuilt --prod`).
 
 ## Live Deployment
 
-<The live URL of your deployed web app or cloud service. If your product is a
-package that customers download and install, give the URL of its download page
-instead, e.g., a GitHub release with your package attached that the workflow
-created automatically.>
+https://se-project-group-3-henna.vercel.app/
