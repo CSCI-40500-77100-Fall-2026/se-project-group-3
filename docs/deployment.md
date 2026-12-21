@@ -27,4 +27,4 @@ to Vercel production (`vercel pull` → `vercel build --prod` →
 
 ## Live Deployment
 
-https://se-project-group-3.vercel.app/
+https://se-project-group-3-henna.vercel.app/
